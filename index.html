@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kiryana Plus | Premium Online Grocery Hyderabad</title>
+
+   
+
+    <!-- Google Fonts: Outfit -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+   
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+   
+
+    <style>
+
+        :root {
+
+            --main-green: #27ae60;
+
+            --accent-yellow: #f1c40f;
+
+            --soft-bg: #f8fafc;
+
+            --dark-blue: #0f172a;
+
+            --footer-text: #cbd5e1;
+
+        }
+
+
+
+        body {
+
+            font-family: 'Outfit', sans-serif;
+
+            background-color: var(--soft-bg);
+
+            color: var(--dark-blue);
+
+            -webkit-font-smoothing: antialiased;
+
+        }
+
+
+
+        html { scroll-behavior: smooth; }
+
+
+
+        /* Header & Search */
+
+        .navbar {
+
+            background: rgba(255,255,255,0.98) !important;
+
+            backdrop-filter: blur(10px);
+
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+
+            padding: 15px 0;
+
+        }
+
+       
+
+        .search-input {
+
+            padding: 12px 20px 12px 45px !important;
+
+            border-radius: 100px !important;
+
+            border: 1px solid #e2e8f0;
+
+            background-color: #f1f5f9 !important;
+
+            transition: 0.3s;
+
+        }
+
+        .search-input:focus {
+
+            border-color: var(--main-green);
+
+            background-color: #fff !important;
+
+            box-shadow: 0 0 0 4px rgba(39, 174, 96, 0.1);
+
+        }
+
+
+
+        /* Hero Box */
+
+        .hero-box {
+
+            background: linear-gradient(135deg, #1e293b 0%, #27ae60 100%);
+
+            border-radius: 40px;
+
+            padding: 80px 50px;
+
+            color: white;
+
+            margin-top: 20px;
+
+            position: relative;
+
+            box-shadow: 0 25px 50px -12px rgba(39, 174, 96, 0.3);
+
+        }
+
+
+
+        /* Product Cards */
+
+        .product-card {
+
+            border: none;
+
+            border-radius: 20px;
+
+            overflow: hidden;
+
+            transition: 0.3s all cubic-bezier(0.4, 0, 0.2, 1);
+
+            background: white;
+
+        }
+
+        .product-card:hover {
+
+            transform: translateY(-10px);
+
+            box-shadow: 0 20px 30px rgba(0,0,0,0.08);
+
+        }
+
+        .img-container {
+
+            height: 200px;
+
+            overflow: hidden;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 15px;
+
+        }
+
+        .product-img { width: 100%; height: 100%; object-fit: contain; transition: 0.5s; }
+
+        .product-card:hover .product-img { transform: scale(1.1); }
+
+
+
+        /* Filters */
+
+        .filter-pill {
+
+            padding: 10px 24px;
+
+            border-radius: 100px;
+
+            cursor: pointer;
+
+            border: 1px solid #e2e8f0;
+
+            background: white;
+
+            margin: 5px;
+
+            transition: 0.3s;
+
+            font-weight: 500;
+
+        }
+
+        .filter-pill.active { background: var(--main-green); color: white; border-color: var(--main-green); box-shadow: 0 4px 12px rgba(39, 174, 96, 0.3); }
+
+
+
+        .qty-btn {
+
+            width: 30px; height: 30px; border-radius: 8px; border: none;
+
+            background: #f1f5f9; font-weight: bold; transition: 0.2s;
+
+        }
+
+        .qty-btn:hover { background: var(--main-green); color: white; }
+
+
+
+        /* Footer */
+
+        footer { background: #0f172a; border-top: 5px solid var(--main-green); }
+
+        .footer-link { color: var(--footer-text); text-decoration: none; transition: 0.3s; display: inline-block; margin-bottom: 8px; }
+
+        .footer-link:hover { color: var(--main-green); transform: translateX(5px); }
+
+        .social-icons a { font-size: 1.5rem; color: white; margin-right: 15px; transition: 0.3s; }
+
+        .social-icons a:hover { color: var(--main-green); }
+
+    </style>
+
+</head>
+
+<body>
+
+
+
+<nav class="navbar navbar-expand-lg sticky-top">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-800 fs-3 text-success" href="#">KIRYANA<span class="text-dark">PLUS</span></a>
+
+       
+
+        <div class="search-container d-none d-lg-block mx-auto w-50 position-relative">
+
+            <i class="fas fa-search position-absolute" style="left: 20px; top: 15px; color: #94a3b8;"></i>
+
+            <input type="text" id="productSearch" class="form-control search-input" placeholder="Search for fresh vegetables, fruits, or dairy..." onkeyup="searchProducts()">
+
+        </div>
+
+
+
+        <div class="d-flex align-items-center">
+
+            <div class="position-relative me-4" data-bs-toggle="offcanvas" data-bs-target="#cartPanel" style="cursor: pointer">
+
+                <i class="fas fa-shopping-basket fs-3 text-success"></i>
+
+                <span id="cart-badge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger border border-white">0</span>
+
+            </div>
+
+            <button class="btn btn-dark rounded-pill px-4 fw-bold shadow-sm">Login</button>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+
+<div class="container">
+
+    <!-- Hero Section -->
+
+    <div class="hero-box">
+
+        <div class="row align-items-center">
+
+            <div class="col-md-7">
+
+                <span class="badge bg-warning text-dark mb-3 px-3 py-2 rounded-pill fw-bold">📍 SERVING HYDERABAD</span>
+
+                <h1 class="display-3 fw-800 mb-3">Fresh Groceries <br><span class="text-warning">At Your Door</span> In Minutes</h1>
+
+                <p class="fs-5 opacity-75 mb-4">Hyderabad's fastest grocery delivery service. High-quality products from Autoban Road to your home.</p>
+
+                <a href="#shop" class="btn btn-light btn-lg px-5 py-3 rounded-pill text-success fw-bold shadow">Order Now <i class="fas fa-shopping-cart ms-2"></i></a>
+
+            </div>
+
+            <div class="col-md-5 d-none d-md-block text-center">
+
+                <img src="https://cdn-icons-png.flaticon.com/512/3724/3724720.png" class="img-fluid" style="max-height: 350px;" alt="Hero">
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- Shop/Filters Section -->
+
+    <div class="my-5" id="shop">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <h3 class="fw-700 m-0">Fresh Arrivals</h3>
+
+            <span class="badge bg-white text-dark border p-2 fw-500" id="item-count">Loading...</span>
+
+        </div>
+
+        <div class="d-flex flex-wrap" id="category-filters">
+
+            <div class="filter-pill active" onclick="filterProducts('All', this)">All Items</div>
+
+            <div class="filter-pill" onclick="filterProducts('Vegetables', this)">🥬 Vegetables</div>
+
+            <div class="filter-pill" onclick="filterProducts('Fruits', this)">🍎 Fruits</div>
+
+            <div class="filter-pill" onclick="filterProducts('Dairy', this)">🥛 Dairy</div>
+
+            <div class="filter-pill" onclick="filterProducts('Pantry', this)">🧂 Pantry</div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- Product Grid -->
+
+    <div class="row g-4 mb-5" id="products-container"></div>
+
+</div>
+
+
+
+<!-- Cart Panel (Offcanvas) -->
+
+<div class="offcanvas offcanvas-end" tabindex="-1" id="cartPanel" style="width: 400px; border-left: 5px solid var(--main-green);">
+
+    <div class="offcanvas-header border-bottom">
+
+        <h5 class="fw-bold mb-0">Your Shopping Basket</h5>
+
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+
+    </div>
+
+    <div class="offcanvas-body d-flex flex-column">
+
+        <div id="cart-list" class="flex-grow-1 overflow-auto"></div>
+
+        <div class="cart-footer mt-auto pt-3">
+
+            <div class="d-flex justify-content-between mb-2"><span>Subtotal</span><span id="sub-total" class="fw-bold">Rs. 0</span></div>
+
+            <div class="d-flex justify-content-between mb-3 text-muted"><span>Delivery Fee</span><span>Rs. 100</span></div>
+
+            <div class="bg-dark text-white p-3 rounded-4 mb-3">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <span>Total Amount</span>
+
+                    <span id="grand-total" class="fs-4 fw-bold text-success">Rs. 0</span>
+
+                </div>
+
+            </div>
+
+            <form id="checkoutForm">
+
+                <input type="text" id="userName" class="form-control mb-2 p-3 rounded-3 border-0 bg-light" placeholder="Full Name" required>
+
+                <input type="tel" id="userPhone" class="form-control mb-2 p-3 rounded-3 border-0 bg-light" placeholder="WhatsApp Number" required>
+
+                <textarea id="userAddress" class="form-control mb-3 p-3 rounded-3 border-0 bg-light" rows="2" placeholder="Delivery Address (Area & House No)" required></textarea>
+
+                <button type="submit" class="btn btn-success w-100 py-3 rounded-pill fw-bold fs-5 shadow">Place Order via WhatsApp</button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<footer class="py-5">
+
+    <div class="container">
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+
+                <h3 class="fw-800 text-success mb-3">KIRYANA PLUS</h3>
+
+                <p class="text-white opacity-75">Hyderabad's most trusted online grocery store. We deliver fresh and pure essentials to your doorstep at market-best rates.</p>
+
+                <div class="social-icons mt-4">
+
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4 ps-md-5">
+
+                <h5 class="text-white fw-700 mb-4">Quick Links</h5>
+
+                <div class="d-flex flex-column">
+
+                    <a href="#" class="footer-link">Home</a>
+
+                    <a href="#shop" class="footer-link">Shop Products</a>
+
+                    <a href="#" class="footer-link">Privacy Policy</a>
+
+                    <a href="#" class="footer-link">Terms & Conditions</a>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <h5 class="text-white fw-700 mb-4">Contact Details</h5>
+
+                <p class="text-white opacity-75 mb-2"><i class="fas fa-map-marker-alt text-success me-2"></i> Shop #4, Main Autoban Road, Hyderabad</p>
+
+                <p class="text-white opacity-75 mb-2"><i class="fas fa-phone text-success me-2"></i> 0300-3799859</p>
+
+                <p class="text-white opacity-75 mb-4"><i class="fas fa-envelope text-success me-2"></i> info@kiryanaplus.com</p>
+
+                <div class="mt-2">
+
+                    <img src="https://img.icons8.com/color/40/000000/visa.png" class="me-2"/>
+
+                    <img src="https://img.icons8.com/color/40/000000/mastercard.png" class="me-2"/>
+
+                    <img src="https://img.icons8.com/color/40/000000/cash-on-delivery.png"/>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <hr class="my-5 opacity-25 border-light">
+
+        <div class="text-center text-muted small">
+
+            &copy; 2026 Kiryana Plus Hyderabad. All rights reserved.
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+    const productData = [
+
+     
+
+     
+
+        { id: 3, name: "Basmati Rice 5kg", price: 1950, cat: "Pantry", img: "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=400&q=80" },
+
+        { id: 4, name: "Farm Fresh Eggs (Doz)", price: 340, cat: "Dairy", img: "https://images.unsplash.com/photo-1506976785307-8732e854ad03?auto=format&fit=crop&w=400&q=80" },
+
+        { id: 5, name: "Premium Cooking Oil 5L", price: 2750, cat: "Pantry", img: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=400&q=80" },
+
+        { id: 6, name: "Yellow Bananas (Doz)", price: 160, cat: "Fruits", img: "https://images.unsplash.com/photo-1603833665858-e61d17a86224?auto=format&fit=crop&w=400&q=80" },
+
+         { id: 10, name: "Coca Cola 1.5L", price: 190, cat: "Snacks", img: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=400" },
+
+          { id: 11, name: "Fresh Onions 1kg", price: 220, cat: "Vegetables", img: "https://images.unsplash.com/photo-1508747703725-719777637510?w=400" },
+
+           { id: 9, name: "Assorted Biscuits", price: 150, cat: "Snacks", img: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=400" },
+
+              { id: 18, name: "Oranges 1kg", price: 250, cat: "Fruits", img: "https://images.unsplash.com/photo-1557800636-894a64c1696f?w=400" },
+
+                { id: 6, name: "Bananas (Dozen)", price: 180, cat: "Fruits", img: "https://images.unsplash.com/photo-1603833665858-e61d17a86224?w=400" },
+
+                { id: 19, name: "Garlic (Lehsan)", price: 80, cat: "Vegetables", img: "https://images.unsplash.com/photo-1540148426945-6cf22a6b2383?w=400" },
+
+        { id: 20, name: "Tea Whitener", price: 350, cat: "Dairy", img: "https://images.unsplash.com/photo-1559598467-f8b76c8155d0?w=400" },
+
+                { id: 16, name: "Potato Chips Large", price: 120, cat: "Snacks", img: "https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=400" },
+
+        { id: 1, name: "Red Tomatoes", price: 120, cat: "Vegetables", img: "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=400" },
+
+         { id: 16, name: "Potato Chips Large", price: 120, cat: "Snacks", img: "https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=400" },
+
+                  { id: 7, name: "Whole Wheat Flour", price: 1400, cat: "Pantry", img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400" },
+
+        { id: 8, name: "Fresh Onions 1kg", price: 240, cat: "Vegetables", img: "https://images.unsplash.com/photo-1508747703725-719777637510?auto=format&fit=crop&w=400&q=80" },
+
+     
+
+    ];
+
+
+
+    let cart = {};
+
+
+
+    function renderProducts(data = productData) {
+
+        const container = document.getElementById('products-container');
+
+        container.innerHTML = data.map(p => `
+
+            <div class="col-6 col-md-3">
+
+                <div class="card product-card h-100 shadow-sm">
+
+                    <div class="img-container">
+
+                        <img src="${p.img}" class="product-img" alt="${p.name}">
+
+                    </div>
+
+                    <div class="card-body p-3">
+
+                        <p class="text-success small fw-700 mb-1">${p.cat}</p>
+
+                        <h6 class="fw-600 text-dark mb-2" style="height: 40px; overflow: hidden;">${p.name}</h6>
+
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+
+                            <span class="fs-6 fw-700 text-dark">Rs.${p.price}</span>
+
+                            <button class="btn btn-success rounded-pill px-3 btn-sm fw-600" onclick="addToCart(${p.id})">
+
+                                <i class="fas fa-plus"></i> Add
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        `).join('');
+
+        document.getElementById('item-count').innerText = `${data.length} Products Found`;
+
+    }
+
+
+
+    function searchProducts() {
+
+        const term = document.getElementById('productSearch').value.toLowerCase();
+
+        const filtered = productData.filter(p => p.name.toLowerCase().includes(term) || p.cat.toLowerCase().includes(term));
+
+        renderProducts(filtered);
+
+    }
+
+
+
+    function filterProducts(cat, el) {
+
+        document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+
+        el.classList.add('active');
+
+        const filtered = cat === 'All' ? productData : productData.filter(p => p.cat === cat);
+
+        renderProducts(filtered);
+
+    }
+
+
+
+    function addToCart(id) {
+
+        if(cart[id]) {
+
+            cart[id].qty += 1;
+
+        } else {
+
+            const product = productData.find(p => p.id === id);
+
+            cart[id] = { ...product, qty: 1 };
+
+        }
+
+        updateCartUI();
+
+        const badge = document.getElementById('cart-badge');
+
+        badge.style.transform = 'scale(1.5)';
+
+        setTimeout(() => badge.style.transform = 'scale(1)', 200);
+
+    }
+
+
+
+    function updateQty(id, delta) {
+
+        if(cart[id].qty + delta > 0) {
+
+            cart[id].qty += delta;
+
+        } else {
+
+            delete cart[id];
+
+        }
+
+        updateCartUI();
+
+    }
+
+
+
+    function updateCartUI() {
+
+        const list = document.getElementById('cart-list');
+
+        const items = Object.values(cart);
+
+        const count = items.reduce((acc, curr) => acc + curr.qty, 0);
+
+        document.getElementById('cart-badge').innerText = count;
+
+
+
+        if(items.length === 0) {
+
+            list.innerHTML = `<div class="text-center py-5 opacity-50"><i class="fas fa-shopping-bag fs-1 mb-3"></i><p>Your basket is empty</p></div>`;
+
+        } else {
+
+            list.innerHTML = items.map(item => `
+
+                <div class="d-flex align-items-center mb-3 bg-white p-2 rounded-3 border">
+
+                    <img src="${item.img}" style="width: 50px; height: 50px; object-fit: cover" class="rounded-2 me-3">
+
+                    <div class="flex-grow-1">
+
+                        <h6 class="mb-0 fw-bold small">${item.name}</h6>
+
+                        <small class="text-success fw-bold">Rs. ${item.price * item.qty}</small>
+
+                    </div>
+
+                    <div class="d-flex align-items-center">
+
+                        <button class="qty-btn" onclick="updateQty(${item.id}, -1)">-</button>
+
+                        <span class="px-2 fw-bold">${item.qty}</span>
+
+                        <button class="qty-btn" onclick="updateQty(${item.id}, 1)">+</button>
+
+                    </div>
+
+                </div>
+
+            `).join('');
+
+        }
+
+
+
+        const subtotal = items.reduce((acc, curr) => acc + (curr.price * curr.qty), 0);
+
+        const delivery = subtotal > 0 ? 100 : 0;
+
+        document.getElementById('sub-total').innerText = `Rs. ${subtotal}`;
+
+        document.getElementById('grand-total').innerText = `Rs. ${subtotal + delivery}`;
+
+    }
+
+
+
+    document.getElementById('checkoutForm').addEventListener('submit', function(e) {
+
+        e.preventDefault();
+
+        const items = Object.values(cart);
+
+        if(items.length === 0) return alert("Basket is empty!");
+
+       
+
+        const name = document.getElementById('userName').value;
+
+        const phone = document.getElementById('userPhone').value;
+
+        const addr = document.getElementById('userAddress').value;
+
+        const total = document.getElementById('grand-total').innerText;
+
+       
+
+        let orderSummary = `New Order from Kiryana Plus!%0AName: ${name}%0APhone: ${phone}%0AAddress: ${addr}%0A%0AItems:%0A`;
+
+        items.forEach(i => orderSummary += `- ${i.name} (x${i.qty})%0A`);
+
+        orderSummary += `%0ATotal Bill: ${total}`;
+
+
+
+        window.open(`https://wa.me/923003799859?text=${orderSummary}`, '_blank');
+
+       
+
+        cart = {};
+
+        updateCartUI();
+
+        bootstrap.Offcanvas.getInstance(document.getElementById('cartPanel')).hide();
+
+    });
+
+
+
+    renderProducts();
+
+</script>
+
+
+
+</body>
+
+</html>
